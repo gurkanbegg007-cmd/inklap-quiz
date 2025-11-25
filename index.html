@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- 
+  ****     ****     ****     ****
+  ****  DEVELOPER BY IU.CODE ****
+  ****     ****     ****     ****
+  -->
+  <meta charset="UTF-8" />
+  <title>inklap son ders quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <style>
+    :root{
+      --bg: radial-gradient(circle at top, #0f172a, #020617);
+      --card-bg: rgba(15,23,42,.96);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,.15);
+      --accent-2: #22c55e;
+      --accent-err: #ef4444;
+      --text-main:#e5e7eb;
+      --text-muted:#9ca3af;
+      --radius-xl: 22px;
+      --shadow-soft: 0 20px 60px rgba(0,0,0,.65);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{
+      height:100%;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text-main);
+    }
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+    .app{
+      width:100%;
+      max-width:900px;
+      background:var(--card-bg);
+      border-radius:28px;
+      box-shadow:var(--shadow-soft);
+      padding:18px 18px 20px;
+      border:1px solid rgba(148,163,184,.4);
+    }
+    header{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .title-wrap{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    h1{
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:.01em;
+    }
+    .subtitle{
+      font-size:12px;
+      color:var(--text-muted);
+    }
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      font-size:11px;
+    }
+    .pill{
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,.5);
+      color:var(--text-muted);
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+    .pill-dot{
+      width:7px;
+      height:7px;
+      border-radius:999px;
+      background:var(--accent);
+    }
+
+    .progress-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:10px;
+      font-size:12px;
+      color:var(--text-muted);
+    }
+    .progress-bar{
+      position:relative;
+      flex:1;
+      height:7px;
+      border-radius:999px;
+      background:rgba(30,64,175,.6);
+      overflow:hidden;
+    }
+    .progress-bar-fill{
+      position:absolute;
+      inset:0;
+      width:0%;
+      background:linear-gradient(90deg,var(--accent),#0ea5e9,#22c55e);
+      transition:width .25s ease-out;
+    }
+    .counter{
+      min-width:90px;
+      text-align:right;
+    }
+
+    .card-main{
+      border-radius:var(--radius-xl);
+      border:1px solid rgba(148,163,184,.35);
+      background:radial-gradient(circle at top left,rgba(56,189,248,.07),transparent);
+      padding:14px 14px 12px;
+    }
+    .question-meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom:8px;
+      font-size:11px;
+      color:var(--text-muted);
+    }
+    .topic-chip{
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(15,118,110,.22);
+      color:#a5f3fc;
+      border:1px solid rgba(45,212,191,.4);
+      font-size:11px;
+    }
+    .difficulty{
+      padding:3px 7px;
+      border-radius:999px;
+      border:1px dashed rgba(148,163,184,.6);
+    }
+    .question-text{
+      font-size:16px;
+      line-height:1.5;
+      margin-bottom:10px;
+    }
+    .question-note{
+      font-size:11px;
+      color:var(--text-muted);
+      margin-bottom:8px;
+    }
+    .options{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-bottom:8px;
+    }
+    .option-btn{
+      width:100%;
+      border-radius:16px;
+      padding:8px 10px;
+      border:1px solid rgba(148,163,184,.45);
+      background:rgba(15,23,42,.9);
+      cursor:pointer;
+      text-align:left;
+      font-size:14px;
+      color:var(--text-main);
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+      transition:background .15s ease,border-color .15s ease,transform .08s ease;
+    }
+    .option-key{
+      font-size:12px;
+      min-width:18px;
+      height:18px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,.5);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text-muted);
+      margin-top:2px;
+    }
+    .option-label{
+      flex:1;
+    }
+    .option-btn:hover{
+      background:rgba(30,64,175,.7);
+      border-color:var(--accent);
+      transform:translateY(-1px);
+    }
+    .option-btn.selected{
+      border-color:var(--accent);
+      background:rgba(37,99,235,.5);
+    }
+    .option-btn.correct{
+      border-color:var(--accent-2);
+      background:rgba(22,163,74,.2);
+    }
+    .option-btn.wrong{
+      border-color:var(--accent-err);
+      background:rgba(239,68,68,.18);
+    }
+    .option-btn.disabled{
+      pointer-events:none;
+      opacity:.92;
+      transform:none;
+    }
+
+    .feedback{
+      min-height:32px;
+      font-size:13px;
+      display:flex;
+      align-items:center;
+      color:var(--text-muted);
+    }
+    .feedback.correct{
+      color:var(--accent-2);
+    }
+    .feedback.wrong{
+      color:var(--accent-err);
+    }
+
+    .controls-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:10px;
+      gap:10px;
+      font-size:11px;
+      color:var(--text-muted);
+    }
+    .btn{
+      border-radius:999px;
+      padding:8px 16px;
+      font-size:13px;
+      border:none;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      white-space:nowrap;
+    }
+    .btn-secondary{
+      background:rgba(15,23,42,1);
+      color:var(--text-muted);
+      border:1px solid rgba(148,163,184,.5);
+    }
+    .btn-primary{
+      background:var(--accent);
+      color:#0b1120;
+      font-weight:600;
+      box-shadow:0 8px 25px rgba(56,189,248,.5);
+    }
+    .btn-primary:disabled{
+      opacity:.45;
+      box-shadow:none;
+      cursor:default;
+    }
+
+    .result-panel{
+      margin-top:14px;
+      border-radius:var(--radius-xl);
+      border:1px dashed rgba(148,163,184,.6);
+      padding:10px 12px;
+      background:rgba(15,23,42,.9);
+      font-size:13px;
+      display:none;
+    }
+    .result-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:6px;
+      gap:6px;
+    }
+    .result-score{
+      font-size:18px;
+      font-weight:700;
+      color:var(--accent-2);
+    }
+    .result-badge{
+      padding:3px 8px;
+      border-radius:999px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-size:11px;
+    }
+    .summary-list{
+      margin-top:4px;
+      line-height:1.5;
+    }
+    .summary-list span{
+      color:var(--accent);
+      font-weight:500;
+    }
+
+    @media (max-width:640px){
+      .app{
+        border-radius:20px;
+        padding:14px 12px 16px;
+      }
+      h1{font-size:18px;}
+      .question-text{font-size:15px;}
+      .option-btn{font-size:13px;padding:8px 9px;}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title-wrap">
+      <h1>inklap son ders quiz</h1>
+      <div class="subtitle">
+      </div>
+    </div>
+
+  </header>
+
+  <div class="progress-row">
+    <div class="progress-bar">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="counter" id="counterText">Soru 1 / 25</div>
+  </div>
+
+  <div class="card-main">
+    <div class="question-meta">
+      <div>
+        <span id="questionIndexLabel">Soru 1</span> 
+        <span id="topicLabel" class="topic-chip"style='display:none;'>Genel</span>
+      </div>
+      <div class="difficulty" id="difficultyLabel">Seviye: Orta</div>
+    </div>
+
+    <div class="question-text" id="questionText">
+      Yükleniyor...
+    </div>
+    <div class="question-note" id="questionNote"></div>
+
+    <div class="options" id="optionsContainer"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="controls-row">
+      <button class="btn btn-secondary" id="skipBtn">Geeç</button>
+      <button class="btn btn-primary" id="nextBtn" disabled>Sonraki soru →</button>
+    </div>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <div class="result-header">
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);">Test bitti</div>
+        <div class="result-score" id="scoreText"></div>
+      </div>
+      <div class="result-badge" id="badgeText">Ön izlenim</div>
+    </div>
+    <div class="summary-list" id="summaryText"></div>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-secondary" id="restartBtn">Baştan çöz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Osmanlı’yı kurtarmak için ortaya çıkan Türkçülük, Batıcılık, Osmanlıcılık, İslamcılık ve Adem-i Merkeziyetçilik gibi fikir akımlarının ortak amacı aşağıdakilerden hangisidir?",
+    options: [
+      "Devletin dağılmasını önleyerek Osmanlı’yı ayakta tutmak",
+      "Saltanatı kaldırıp cumhuriyet ilan etmek",
+      "Padişahın yetkilerini tamamen sıfırlamak",
+      "Osmanlı Devleti’ni sömürgeci bir devlete dönüştürmek"
+    ],
+    correct: 0,
+    topic: "Fikir Akımları – Genel",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Aşağıdaki düşünür–fikir akımı eşleştirmelerinden hangisi YANLIŞTIR?",
+    options: [
+      "Ziya Gökalp – Türkçülük",
+      "Abdullah Cevdet – Batıcılık",
+      "Prens Sabahattin – Adem-i Merkeziyetçilik",
+      "Mehmet Akif Ersoy – Osmanlıcılık"
+    ],
+    correct: 3,
+    topic: "Fikir Akımları",
+    level: "Orta",
+    note: "Mehmet Akif daha çok İslamcılık / ümmetçilik çizgisine yakındır."
+  },
+  {
+    text: "“Devlet ancak Türk milletini güçlendirerek ayakta kalabilir.” düşüncesi hangi fikir akımının özüdür?",
+    options: [
+      "Osmanlıcılık",
+      "Türkçülük",
+      "İslamcılık (Ümmetçilik)",
+      "Batıcılık"
+    ],
+    correct: 1,
+    topic: "Türkçülük",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Aşağıdakilerden hangisi Türkçülük akımının önemli isimlerinden biri DEĞİLDİR?",
+    options: [
+      "İsmail Gaspıralı",
+      "Yusuf Akçura",
+      "Ziya Gökalp",
+      "Prens Sabahattin"
+    ],
+    correct: 3,
+    topic: "Türkçülük",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Ziya Gökalp’in fikirleri aşağıdaki liderlerden hangisini özellikle etkilemiş ve Cumhuriyet dönemindeki milliyetçilik anlayışını şekillendirmiştir?",
+    options: [
+      "II. Abdülhamit",
+      "Mustafa Kemal Paşa",
+      "Sultan Vahdettin",
+      "Abdülaziz"
+    ],
+    correct: 1,
+    topic: "Türkçülük",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Atatürk’ün benimsediği milliyetçilik anlayışı, aşağıdaki ifadelerden hangisiyle en iyi özetlenir?",
+    options: [
+      "Turan milliyetçiliği (bütün Türk dünyasını birleştirme)",
+      "Türkiye milliyetçiliği (Türkiye merkezli milliyetçilik)",
+      "Osmanlı milliyetçiliği (bütün Osmanlı halklarını birleştirme)",
+      "Arap milliyetçiliği"
+    ],
+    correct: 1,
+    topic: "Türkçülük",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Aşağıdakilerden hangisi Batıcılık akımını en iyi tanımlar?",
+    options: [
+      "Müslüman toplulukları tek bir çatı altında toplama düşüncesi",
+      "Türk milletini esas alarak devleti güçlendirmeyi savunma",
+      "Batı’daki iyi ve faydalı kurumları alıp uygulayarak devleti kurtarma düşüncesi",
+      "Azınlıklara geniş haklar vererek hepsini Osmanlı vatandaşı yapma düşüncesi"
+    ],
+    correct: 2,
+    topic: "Batıcılık",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "“Osmanlı Devleti ayakta kalmak istiyorsa, Batı’daki iyi olan ne varsa onu taklit etmelidir.” görüşü hangi akıma ve hangi isme aittir?",
+    options: [
+      "Batıcılık – Abdullah Cevdet",
+      "Osmanlıcılık – Namık Kemal",
+      "İslamcılık – Mehmet Akif",
+      "Türkçülük – Yusuf Akçura"
+    ],
+    correct: 0,
+    topic: "Batıcılık",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Ders notuna göre, Batılılaşma hamlelerinin (meşrutiyet, batı tipi kıyafet, batı hukuku vb.) Osmanlı Devleti üzerindeki etkisi için öğretmenin yorumu aşağıdakilerden hangisidir?",
+    options: [
+      "Toprak kayıpları tamamen durmuştur.",
+      "Ekonomik krizler sona ermiştir.",
+      "Toprak kayıpları devam etmiş, beklenen çözüm sağlanamamıştır.",
+      "Devlet mutlak monarşiye geri dönmüştür."
+    ],
+    correct: 2,
+    topic: "Batıcılık",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "“Din, dil, ırk ve mezhep ayrımı yapmadan herkesi eşit kabul eden düşünce sistemi” şeklinde tanımlanan fikir akımı aşağıdakilerden hangisidir?",
+    options: [
+      "Osmanlıcılık",
+      "Türkçülük",
+      "İslamcılık",
+      "Adem-i Merkeziyetçilik"
+    ],
+    correct: 0,
+    topic: "Osmanlıcılık",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Osmanlıcılık akımının Balkan Savaşları ile birlikte büyük darbe almasının temel nedeni aşağıdakilerden hangisidir?",
+    options: [
+      "Balkanlarda hiçbir Müslüman topluluğun kalmaması",
+      "Balkanlarda sırf Türk ve Müslüman olduğu için yüz binlerce insanın katledilmesi",
+      "İngiltere’nin Osmanlı’yı korumak istememesi",
+      "Rusya’nın Balkanlardan çekilmesi"
+    ],
+    correct: 1,
+    topic: "Osmanlıcılık",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "“Din, dil, ırk ve mezhep ayrımı yapmadan herkesi eşit kabul eden fikir akımı hangisidir?” tarzındaki bir soruda doğru cevap aşağıdakilerden hangisi olmalıdır?",
+    options: [
+      "İslamcılık",
+      "Osmanlıcılık",
+      "Türkçülük",
+      "Batıcılık"
+    ],
+    correct: 1,
+    topic: "Osmanlıcılık",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "İslamcılık (Ümmetçilik / Pan-İslamizm) akımının temel hedefi aşağıdakilerden hangisidir?",
+    options: [
+      "Sadece Türkleri bir arada tutmak",
+      "Bütün Slav halklarını Rusya öncülüğünde birleştirmek",
+      "Müslüman toplulukları, özellikle Arap bölgelerini Osmanlı’ya bağlı tutmak",
+      "Batı tarzı laik bir sistem kurmak"
+    ],
+    correct: 2,
+    topic: "İslamcılık",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Aşağıdakilerden hangisi İslamcılık / ümmetçilik fikrini savunan isimlerden biridir?",
+    options: [
+      "Mehmet Akif Ersoy",
+      "Prens Sabahattin",
+      "Namık Kemal (geç dönemi)",
+      "İsmail Gaspıralı"
+    ],
+    correct: 0,
+    topic: "İslamcılık",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Ders notuna göre, İslamcılık akımının Arap topraklarında istenen ölçüde başarılı olamamasının temel nedeni aşağıdakilerden hangisidir?",
+    options: [
+      "Arap bölgelerinde hiç Müslüman yaşanmaması",
+      "Arap topraklarında aşiret–kabile düzeninin ve yerel çıkarların çok güçlü olması",
+      "Arapların tamamen Hristiyanlaşmış olması",
+      "Osmanlı’nın Araplara hiçbir yatırım yapmaması"
+    ],
+    correct: 1,
+    topic: "İslamcılık",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Adem-i Merkeziyetçilik akımına göre, Osmanlı Devleti’nin bölünmekten kurtulması için aşağıdakilerden hangisi gereklidir?",
+    options: [
+      "Merkezi otoritenin daha da sertleştirilmesi",
+      "Yerel yönetimlere daha çok yetki verilmesi, yerinden yönetimin güçlendirilmesi",
+      "Azınlıkların tamamen sürgün edilmesi",
+      "Saltanatın kaldırılması"
+    ],
+    correct: 1,
+    topic: "Adem-i Merkeziyetçilik",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Adem-i Merkeziyetçilik akımının başlıca savunucusu aşağıdakilerden hangisidir?",
+    options: [
+      "Prens Sabahattin",
+      "Namık Kemal",
+      "Ziya Gökalp",
+      "Talat Paşa"
+    ],
+    correct: 0,
+    topic: "Adem-i Merkeziyetçilik",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Ders notuna göre, Osmanlı’nın Sırp, Bulgar vb. topluluklara hak vermesine rağmen Adem-i Merkeziyetçilikten beklenen sonucun alınamamasının temel sebebi aşağıdakilerden hangisidir?",
+    options: [
+      "Bu toplulukların artık Osmanlı ile birlikte yaşama niyetlerinin kalmamış olması",
+      "Bu toplulukların tamamının göç etmesi",
+      "Bu toplulukların tamamının Müslüman olması",
+      "Osmanlı’nın onlara hiç hak vermemesi"
+    ],
+    correct: 0,
+    topic: "Adem-i Merkeziyetçilik",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Aşağıdaki eşleştirmelerden hangisi YANLIŞTIR?",
+    options: [
+      "Türkçülük – Türk milletini esas alma",
+      "Osmanlıcılık – Herkesi Osmanlı vatandaşı sayma",
+      "İslamcılık – Bütün Hristiyanları birleştirme",
+      "Adem-i Merkeziyetçilik – Yerel yönetimlere yetki verme"
+    ],
+    correct: 2,
+    topic: "Fikir Akımları – Genel",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Aşağıdaki fikir akımı–savunucu eşleştirmelerinden hangisi DOĞRU DEĞİLDİR?",
+    options: [
+      "Türkçülük – Yusuf Akçura",
+      "Batıcılık – Abdullah Cevdet",
+      "Osmanlıcılık (ilk dönem) – Namık Kemal",
+      "Adem-i Merkeziyetçilik – Mehmet Akif Ersoy"
+    ],
+    correct: 3,
+    topic: "Fikir Akımları – Genel",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Trablusgarp Savaşı (1911) sırasında Trablusgarp’ın bulunduğu bölge günümüzde hangi ülkenin sınırları içindedir?",
+    options: [
+      "Mısır",
+      "Libya",
+      "Tunus",
+      "Cezayir"
+    ],
+    correct: 1,
+    topic: "Trablusgarp Savaşı",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Osmanlı Devleti’nin Trablusgarp’a düzenli ordu gönderememesinin temel nedeni aşağıdakilerden hangisidir?",
+    options: [
+      "Osmanlı donanmasının hiç olmaması",
+      "Mısır’ın İngiliz egemenliği altında olması ve Trablusgarp ile kara bağlantısının kesilmesi",
+      "İtalya’nın Karadeniz’i ablukaya alması",
+      "Fransa’nın Süveyş Kanalı’nı kapatması"
+    ],
+    correct: 1,
+    topic: "Trablusgarp Savaşı",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Trablusgarp’ta Mustafa Kemal ve Enver Paşa gibi subayların yürüttüğü mücadele ile ilgili aşağıdakilerden hangisi DOĞRUDUR?",
+    options: [
+      "Bölgeye büyük bir Osmanlı donanması gönderilmiştir.",
+      "Subaylar, yerel halktan oluşturdukları direniş birlikleriyle İtalyanlara karşı savaşmıştır.",
+      "Savaş tamamen masa başında diplomasi ile çözülmüştür.",
+      "Hiçbir Osmanlı subayı bölgeye gitmemiştir."
+    ],
+    correct: 1,
+    topic: "Trablusgarp Savaşı",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "“Mustafa Kemal Paşa’nın emperyalist devletlerle fiilen savaştığı ilk cephe” aşağıdakilerden hangisidir?",
+    options: [
+      "Çanakkale Cephesi",
+      "Kafkas Cephesi",
+      "Trablusgarp (Derne–Tobruk)",
+      "Suriye–Filistin Cephesi"
+    ],
+    correct: 2,
+    topic: "Trablusgarp Savaşı",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Trablusgarp Savaşı’nı sona erdiren ve Osmanlı’nın Trablusgarp ile Bingazi’yi İtalya’ya bırakmasını öngören antlaşma aşağıdakilerden hangisidir?",
+    options: [
+      "Londra Antlaşması",
+      "Uşi (Uşşi) Antlaşması",
+      "Bükreş Antlaşması",
+      "İstanbul Antlaşması"
+    ],
+    correct: 1,
+    topic: "Trablusgarp Savaşı",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "I. Balkan Savaşı’nın patlak vermesinde aşağıdaki faktörlerden hangisi daha belirleyici olmuştur?",
+    options: [
+      "Osmanlı’nın Trablusgarp’ta büyük bir başarı kazanması",
+      "Rusya’nın Panslavizm politikasıyla Balkan devletlerini kışkırtması ve Osmanlı’nın zayıf görülmesi",
+      "İngiltere’nin Osmanlı’ya donanma yardımında bulunması",
+      "Osmanlı’nın Hindistan’ı işgal etmeye kalkışması"
+    ],
+    correct: 1,
+    topic: "I. Balkan Savaşı",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Aşağıdaki devletlerden hangisi I. Balkan Savaşı’nda Osmanlı’ya karşı savaşan devletlerden biri DEĞİLDİR?",
+    options: [
+      "Bulgaristan",
+      "Sırbistan",
+      "Romanya",
+      "Yunanistan"
+    ],
+    correct: 2,
+    topic: "Balkan Savaşları",
+    level: "Orta",
+    note: "Romanya I. Balkan Savaşı’na değil, II. Balkan Savaşı’na katılmıştır."
+  },
+  {
+    text: "“I. Balkan Savaşı’na katılmadığı hâlde II. Balkan Savaşı’na katılan devlet” aşağıdakilerden hangisidir?",
+    options: [
+      "Karadağ",
+      "Romanya",
+      "Bulgaristan",
+      "Sırbistan"
+    ],
+    correct: 1,
+    topic: "II. Balkan Savaşı",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "II. Balkan Savaşı’nın temel sebebi aşağıdakilerden hangisidir?",
+    options: [
+      "Osmanlı’nın I. Meşrutiyet’i kaldırması",
+      "Osmanlı’nın Trablusgarp’ı geri almak istemesi",
+      "Osmanlı’dan alınan toprakların Balkan devletleri arasında paylaşılamaması",
+      "Rusya’nın Balkanlardan tamamen çekilmesi"
+    ],
+    correct: 2,
+    topic: "II. Balkan Savaşı",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Balkan Savaşları sonucunda kaybedilen yerlerden biri aşağıdakilerden hangisidir?",
+    options: [
+      "İç Anadolu",
+      "Batı Trakya ve Makedonya",
+      "Doğu Anadolu",
+      "Karadeniz kıyıları"
+    ],
+    correct: 1,
+    topic: "Balkan Savaşları",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Ders notuna göre, I. Balkan Savaşı’nda Osmanlı ordusunun bu kadar ağır yenilgi almasının önemli sebeplerinden biri aşağıdakilerden hangisidir?",
+    options: [
+      "Orduda siyasetin etkisi ve mektepli–alaylı kavgası",
+      "Hiç top ve tüfeğin olmaması",
+      "Bütün subayların cepheyi terk etmesi",
+      "Osmanlı donanmasının Atlantik’te olması"
+    ],
+    correct: 0,
+    topic: "I. Balkan Savaşı",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "I. Meşrutiyet hangi yıl ve hangi padişah döneminde ilan edilmiştir?",
+    options: [
+      "1876 – II. Abdülhamit",
+      "1876 – Abdülaziz",
+      "1908 – II. Abdülhamit",
+      "1908 – V. Mehmet Reşat"
+    ],
+    correct: 0,
+    topic: "I. Meşrutiyet",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Osmanlı’da halkın temsilcilerinin (erkekler) ilk kez seçimle meclise gitmesi aşağıdaki gelişmelerden hangisiyle başlamıştır?",
+    options: [
+      "Tanzimat Fermanı",
+      "Islahat Fermanı",
+      "I. Meşrutiyet (1876)",
+      "II. Meşrutiyet (1908)"
+    ],
+    correct: 2,
+    topic: "I. Meşrutiyet",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Osmanlı Devleti’nde ilan edilen ilk anayasanın adı aşağıdakilerden hangisidir?",
+    options: [
+      "Kanun-ı Esasi",
+      "Teşkilat-ı Esasiye",
+      "Mecelle",
+      "Islahat Fermanı"
+    ],
+    correct: 0,
+    topic: "I. Meşrutiyet",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Kanun-ı Esasi’ye göre aşağıdakilerden hangisi padişahın yetkilerinden biridir?",
+    options: [
+      "Meclisi açma ve kapama yetkisi",
+      "Milletvekillerini doğrudan halkın seçmesi",
+      "Saltanatın kaldırılması",
+      "Devlet dilini değiştirme yetkisinin meclise verilmesi"
+    ],
+    correct: 0,
+    topic: "I. Meşrutiyet",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "93 Harbi (1877–1878 Osmanlı–Rus Savaşı) sonrasında II. Abdülhamit’in meclisi kapatmasıyla başlayan dönem aşağıdakilerden hangisi olarak adlandırılır?",
+    options: [
+      "Tanzimat Dönemi",
+      "Islahat Dönemi",
+      "İstibdat Dönemi",
+      "Cumhuriyet Dönemi"
+    ],
+    correct: 2,
+    topic: "II. Abdülhamit",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "II. Abdülhamit’in istibdat döneminde resmî devlet politikası hâline getirdiği fikir akımı aşağıdakilerden hangisidir?",
+    options: [
+      "Türkçülük",
+      "Osmanlıcılık",
+      "İslamcılık (Ümmetçilik / Pan-İslamizm)",
+      "Batıcılık"
+    ],
+    correct: 2,
+    topic: "II. Abdülhamit",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "İstanbul’dan başlayıp Mekke–Medine’ye kadar uzanması planlanan, hac yolculuğunu ve merkez–taşra bağını güçlendirmeyi hedefleyen proje aşağıdakilerden hangisidir?",
+    options: [
+      "Bağdat Demiryolu",
+      "Hicaz Demiryolu",
+      "Rumeli Demiryolu",
+      "Kırım Demiryolu"
+    ],
+    correct: 1,
+    topic: "II. Abdülhamit",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Ders notuna göre, Almanya–Osmanlı yakınlaşmasının temelinde aşağıdakilerden hangisi YOKTUR?",
+    options: [
+      "Almanya’nın ham madde ve pazar arayışı",
+      "Osmanlı’nın kendisine Avrupa’da gerçek anlamda yaşam alanı tanıyan bir müttefik bulmak istemesi",
+      "İngiltere, Fransa ve Rusya’nın azınlık isyanlarını desteklemesi",
+      "Almanya’nın Osmanlı’yı sömürge yapıp resmen ilhak etmesi"
+    ],
+    correct: 3,
+    topic: "Almanya–Osmanlı Yakınlaşması",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "II. Abdülhamit döneminde modern okullarda yetişen ve daha sonra Milli Mücadele’de ön plana çıkan subaylar için aşağıdakilerden hangisi SÖYLENEMEZ?",
+    options: [
+      "Askerî açıdan iyi eğitim almışlardır.",
+      "Yabancı dil bilen, Avrupa’yı tanıyan bir kuşaktırlar.",
+      "Tamamı Abdülhamit yönetimine kayıtsız şartsız bağlı kalmıştır.",
+      "Bir kısmı ileride İttihat ve Terakki içinde yer almıştır."
+    ],
+    correct: 2,
+    topic: "II. Abdülhamit",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "İlk olarak Askerî Tıbbiye’de gizli bir cemiyet olarak kurulan ve daha sonra II. Meşrutiyet’in ilanında önemli rol oynayan örgüt aşağıdakilerden hangisidir?",
+    options: [
+      "Hürriyet ve İtilaf Fırkası",
+      "İttihat ve Terakki Cemiyeti",
+      "Teşkilat-ı Mahsusa",
+      "Müdafaa-i Hukuk Cemiyeti"
+    ],
+    correct: 1,
+    topic: "İttihat ve Terakki",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "“Gözleri bağlı şekilde Kur’an, bayrak ve silah üzerine yemin edilmesi, üç kişilik hücre tipi örgütlenme” gibi özellikler hangi cemiyete aittir?",
+    options: [
+      "İttihat ve Terakki Cemiyeti",
+      "Teşkilat-ı Mahsusa",
+      "Hürriyet ve İtilaf Fırkası",
+      "Ahrar Fırkası"
+    ],
+    correct: 0,
+    topic: "İttihat ve Terakki",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "II. Meşrutiyet’in (1908) ilanında baskı unsuru olarak ortaya çıkan güç aşağıdakilerden hangisidir?",
+    options: [
+      "Genç Osmanlılar (Jön Türkler)",
+      "İttihat ve Terakki Cemiyeti",
+      "Anadolu ve Rumeli Müdafaa-i Hukuk",
+      "Hürriyet ve İtilaf Fırkası"
+    ],
+    correct: 1,
+    topic: "II. Meşrutiyet",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Ders notuna göre, Mustafa Kemal Paşa’nın İttihat ve Terakki’den zamanla uzaklaşmasının temel sebebi aşağıdakilerden hangisidir?",
+    options: [
+      "Saltanatı desteklemesi",
+      "Ordunun siyasetle iç içe olmasına karşı çıkması",
+      "Meşrutiyet yönetimine karşı olması",
+      "Batıcılığa tamamen karşı olması"
+    ],
+    correct: 1,
+    topic: "İttihat ve Terakki – Mustafa Kemal",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "II. Abdülhamit döneminde muhalifleri takip etmek için kurulan ve derste “Teşkilat-ı Mahsusa” olarak anılan yapı aşağıdakilerden hangisidir?",
+    options: [
+      "Hafiye teşkilatı",
+      "Meclis-i Ayan",
+      "Müdafaa-i Hukuk Cemiyeti",
+      "Ahrar Fırkası"
+    ],
+    correct: 0,
+    topic: "II. Abdülhamit – İstibdat",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "II. Abdülhamit’in güvenlik kaygıları nedeniyle kendisine daha korunaklı bir saray yaptırması ve halka az görünmesi, aşağıdaki saraylardan hangisi ile ilişkilidir?",
+    options: [
+      "Topkapı Sarayı",
+      "Dolmabahçe Sarayı",
+      "Yıldız Sarayı",
+      "Beylerbeyi Sarayı"
+    ],
+    correct: 2,
+    topic: "II. Abdülhamit – Yıldız Sarayı",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Ders notunda anlatılan Cuma selamlığı çıkışı suikast girişimi aşağıdaki hangi padişaha karşı düzenlenmiştir?",
+    options: [
+      "II. Mahmut",
+      "II. Abdülhamit",
+      "Abdülmecid",
+      "Abdülaziz"
+    ],
+    correct: 1,
+    topic: "II. Abdülhamit – Suikast",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "“Taçlı demokrasi” benzetmesi ders notunda hangi yönetim şekli için kullanılmıştır?",
+    options: [
+      "Mutlak monarşi",
+      "Meşrutiyet",
+      "Cumhuriyet",
+      "Oligarşi"
+    ],
+    correct: 1,
+    topic: "Meşrutiyet",
+    level: "Kolay",
+    note: ""
+  },
+  {
+    text: "Aşağıdakilerden hangisi I. Meşrutiyet ile birlikte ortaya çıkan kurumlardan BİRİ DEĞİLDİR?",
+    options: [
+      "Meclis-i Mebusan",
+      "Meclis-i Ayan",
+      "Hükümet sistemi",
+      "Cumhurbaşkanlığı makamı"
+    ],
+    correct: 3,
+    topic: "I. Meşrutiyet",
+    level: "Orta",
+    note: ""
+  },
+  {
+    text: "Ders notuna göre, Balkan Savaşları sonrasında imzalanan antlaşmalardan hangisi DOĞRU eşleştirilmiştir?",
+    options: [
+      "Bulgaristan – Atina Antlaşması",
+      "Yunanistan – İstanbul Antlaşması",
+      "Sırbistan – İstanbul Antlaşması",
+      "İtalya – Bükreş Antlaşması"
+    ],
+    correct: 2,
+    topic: "Balkan Savaşları – Antlaşmalar",
+    level: "Zor",
+    note: "Yunanistan ile Atina, Bulgaristan ile İstanbul; Sırbistan ile de İstanbul Antlaşması yapılmıştır."
+  }
+];
+
+  const totalQuestions = questions.length;
+  function shuffle(array){
+    for(let i = array.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+  }
+  shuffle(questions);
+  const progressFill = document.getElementById("progressFill");
+  const counterText = document.getElementById("counterText");
+  const questionIndexLabel = document.getElementById("questionIndexLabel");
+  const topicLabel = document.getElementById("topicLabel");
+  const difficultyLabel = document.getElementById("difficultyLabel");
+  const questionText = document.getElementById("questionText");
+  const questionNote = document.getElementById("questionNote");
+  const optionsContainer = document.getElementById("optionsContainer");
+  const feedbackEl = document.getElementById("feedback");
+  const skipBtn = document.getElementById("skipBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const resultPanel = document.getElementById("resultPanel");
+  const scoreText = document.getElementById("scoreText");
+  const badgeText = document.getElementById("badgeText");
+  const summaryText = document.getElementById("summaryText");
+  const restartBtn = document.getElementById("restartBtn");
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
+  function difficultyLabelText(level){
+    if(level === "Kolay") return "Seviye: Kolay";
+    if(level === "Zor") return "Seviye: Zor";
+    return "Seviye: Orta";
+  }
+  function keyFromIndex(i){
+    return ["A","B","C","D","E","F"][i] || "";
+  }
+  function renderQuestion(){
+    const q = questions[currentIndex];
+    answered = false;
+    questionIndexLabel.textContent = `Soru ${currentIndex + 1}`;
+    topicLabel.textContent = q.topic || "Genel";
+    difficultyLabel.textContent = difficultyLabelText(q.level);
+    questionText.textContent = q.text;
+    questionNote.textContent = q.note || "";
+    const progress = ((currentIndex) / totalQuestions) * 100;
+    progressFill.style.width = `${progress}%`;
+    counterText.textContent = `Soru ${currentIndex + 1} / ${totalQuestions}`;
+    optionsContainer.innerHTML = "";
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.dataset.index = i;
+
+      const keySpan = document.createElement("div");
+      keySpan.className = "option-key";
+      keySpan.textContent = keyFromIndex(i);
+
+      const labelSpan = document.createElement("div");
+      labelSpan.className = "option-label";
+      labelSpan.textContent = opt;
+
+      btn.appendChild(keySpan);
+      btn.appendChild(labelSpan);
+
+      btn.addEventListener("click", () => handleAnswer(i, btn));
+      optionsContainer.appendChild(btn);
+    });
+    feedbackEl.textContent = "";
+    feedbackEl.className = "feedback";
+    nextBtn.disabled = true;
+  }
+
+  function handleAnswer(selectedIndex, clickedBtn){
+    if(answered) return;
+    answered = true;
+
+    const q = questions[currentIndex];
+
+    const optionButtons = optionsContainer.querySelectorAll(".option-btn");
+    optionButtons.forEach(btn => btn.classList.add("disabled"));
+
+    if(selectedIndex === q.correct){
+      score++;
+      clickedBtn.classList.add("correct");
+      feedbackEl.textContent = "Doğru ✔";
+      feedbackEl.classList.add("correct");
+    }else{
+      clickedBtn.classList.add("wrong");
+      const correctBtn = optionsContainer.querySelector(`.option-btn[data-index="${q.correct}"]`);
+      if(correctBtn) correctBtn.classList.add("correct");
+      feedbackEl.textContent = `yanlis.  dogru cevap: ${q.options[q.correct]}`;
+      feedbackEl.classList.add("wrong");
+    }
+
+    nextBtn.disabled = false;
+  }
+
+  function showResult(){
+    const percent = Math.round((score / totalQuestions) * 100);
+    scoreText.textContent = `${score} / ${totalQuestions}  (${percent}%)`;
+
+    let badge;
+    if(percent >= 85) badge = "Harika !!";
+    else if(percent >= 70) badge = "Orta sekerli";
+    else if(percent >= 50) badge = "kotu..";
+    else badge = "vasatin ustu";
+
+    badgeText.textContent = badge;
+
+    summaryText.innerHTML = `
+      Toplam soru: <span>${totalQuestions}</span><br/>
+      Doğru sayısı: <span>${score}</span><br/>
+      Yanlış / boş: <span>${totalQuestions - score}</span><br/>
+      Konu başlıkları: Fikir akımları, Trablusgarp, Balkan Savaşları, Meşrutiyet, II. Abdülhamit, İttihat ve Terakki.
+    `;
+
+    resultPanel.style.display = "block";
+    progressFill.style.width = "100%";
+    counterText.textContent = `Bitti · ${percent}%`;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if(currentIndex < totalQuestions - 1){
+      currentIndex++;
+      renderQuestion();
+      resultPanel.style.display = "none";
+    }else{
+      showResult();
+    }
+  });
+
+  skipBtn.addEventListener("click", () => {
+    if(answered){
+      // Zaten cevaplandıysa, direkt sonraki soruya geç
+      if(currentIndex < totalQuestions - 1){
+        currentIndex++;
+        renderQuestion();
+      }else{
+        showResult();
+      }
+    }else{
+      // Boş bırakılmış say, cevap vermeden ilerle
+      answered = true;
+      nextBtn.disabled = false;
+      feedbackEl.textContent = "Bu soruyu boş bıraktın. İstersen cevaplayıp sonra da geçebilirsin.";
+      feedbackEl.className = "feedback";
+    }
+  });
+
+  restartBtn.addEventListener("click", () => {
+    score = 0;
+    currentIndex = 0;
+    shuffle(questions);
+    resultPanel.style.display = "none";
+    renderQuestion();
+  });
+  renderQuestion();
+</script>
+</body>
+</html>
